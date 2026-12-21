@@ -87,3 +87,30 @@ h1 {
   background: #f9ca24;
   color: #1e1e2f;
 }
+
+#scoreboard {
+  display: flex;
+  gap: 16px;
+}
+
+.score {
+  padding: 8px 16px;
+  font-size: 1.1rem;
+  background: #2d2d44;
+  border-radius: 8px;
+}
+
+#reset-scores {
+  padding: 10px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #e17055;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#reset-scores:hover {
+  background: #cf5a3f;
+}
