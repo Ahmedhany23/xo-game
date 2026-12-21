@@ -21,3 +21,20 @@ function handleCellClick(event) {
 cells.forEach(function (cell) {
   cell.addEventListener('click', handleCellClick);
 });
+
+function handleCellClick(event) {
+  const cell = event.target;
+  const index = cell.dataset.index;
+
+  if (board[index] !== '') {
+    return;
+  }
+
+  board[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+  cell.classList.add(currentPlayer.toLowerCase());
+}
+
+cells.forEach(function (cell) {
+  cell.addEventListener('click', handleCellClick);
+});
