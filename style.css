@@ -99,3 +99,18 @@ h1 {
   background: #2d2d44;
   border-radius: 8px;
 }
+
+#reset-scores {
+  padding: 10px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #e17055;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#reset-scores:hover {
+  background: #cf5a3f;
+}
