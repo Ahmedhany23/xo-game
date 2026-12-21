@@ -25,6 +25,12 @@ function handleCellClick(event) {
     return;
   }
 
+  if (!board.includes("")) {
+    statusText.textContent = "It's a draw!";
+    gameActive = false;
+    return;
+  }
+
   switchPlayer();
 }
 
