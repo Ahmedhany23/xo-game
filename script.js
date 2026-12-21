@@ -4,18 +4,28 @@ const restartBtn = document.getElementById("restart");
 
 let board = Array(9).fill("");
 let currentPlayer = "X";
+let gameActive = true;
 
 function handleCellClick(event) {
   const cell = event.target;
   const index = cell.dataset.index;
 
-  if (board[index] !== "") {
+  if (!gameActive || board[index] !== "") {
     return;
   }
 
   board[index] = currentPlayer;
   cell.textContent = currentPlayer;
   cell.classList.add(currentPlayer.toLowerCase());
+
+  const winningLine = getWinningLine();
+  if (winningLine) {
+    statusText.textContent = `Player ${currentPlayer} wins!`;
+    gameActive = false;
+    return;
+  }
+
+  switchPlayer();
 }
 
 cells.forEach(function (cell) {
@@ -47,39 +57,44 @@ function switchPlayer() {
 }
 
 function restartGame() {
-  board = Array(9).fill('');
-  currentPlayer = 'X';
+  board = Array(9).fill("");
+  currentPlayer = "X";
   statusText.textContent = `Player ${currentPlayer}'s turn`;
   cells.forEach(function (cell) {
-    cell.textContent = '';
-    cell.classList.remove('x', 'o');
+    cell.textContent = "";
+    cell.classList.remove("x", "o");
   });
 }
 
-restartBtn.addEventListener('click', restartGame);
+restartBtn.addEventListener("click", restartGame);
 
 function restartGame() {
-  board = Array(9).fill('');
-  currentPlayer = 'X';
+  board = Array(9).fill("");
+  currentPlayer = "X";
   statusText.textContent = `Player ${currentPlayer}'s turn`;
   cells.forEach(function (cell) {
-    cell.textContent = '';
-    cell.classList.remove('x', 'o');
+    cell.textContent = "";
+    cell.classList.remove("x", "o");
   });
 }
 
-restartBtn.addEventListener('click', restartGame);
+restartBtn.addEventListener("click", restartGame);
 
 const winningLines = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6]
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
 ];
 
 function getWinningLine() {
   for (const line of winningLines) {
     const [a, b, c] = line;
-    if (board[a] !== '' && board[a] === board[b] && board[a] === board[c]) {
+    if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
       return line;
     }
   }
