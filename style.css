@@ -43,3 +43,42 @@ h1 {
   background: #3d3d5c;
   transform: scale(1.05);
 }
+
+.cell.x {
+  color: #ff6b6b;
+}
+
+.cell.o {
+  color: #4ecdc4;
+}
+
+#status {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+#restart {
+  padding: 10px 24px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #6c5ce7;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#restart:hover {
+  background: #5b4bd1;
+}
+
+@media (max-width: 480px) {
+  #board {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
