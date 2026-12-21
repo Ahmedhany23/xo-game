@@ -57,3 +57,15 @@ function restartGame() {
 }
 
 restartBtn.addEventListener('click', restartGame);
+
+function restartGame() {
+  board = Array(9).fill('');
+  currentPlayer = 'X';
+  statusText.textContent = `Player ${currentPlayer}'s turn`;
+  cells.forEach(function (cell) {
+    cell.textContent = '';
+    cell.classList.remove('x', 'o');
+  });
+}
+
+restartBtn.addEventListener('click', restartGame);
