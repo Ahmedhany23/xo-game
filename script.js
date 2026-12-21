@@ -38,3 +38,4 @@ function handleCellClick(event) {
 cells.forEach(function (cell) {
   cell.addEventListener('click', handleCellClick);
 });
+
