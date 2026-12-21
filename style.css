@@ -87,3 +87,15 @@ h1 {
   background: #f9ca24;
   color: #1e1e2f;
 }
+
+#scoreboard {
+  display: flex;
+  gap: 16px;
+}
+
+.score {
+  padding: 8px 16px;
+  font-size: 1.1rem;
+  background: #2d2d44;
+  border-radius: 8px;
+}
