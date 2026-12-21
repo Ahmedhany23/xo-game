@@ -22,6 +22,11 @@ function handleCellClick(event) {
   if (winningLine) {
     statusText.textContent = `Player ${currentPlayer} wins!`;
     gameActive = false;
+
+    winningLine.forEach(function (i) {
+      cells[i].classList.add("win");
+    });
+
     return;
   }
 
@@ -68,7 +73,7 @@ function restartGame() {
   statusText.textContent = `Player ${currentPlayer}'s turn`;
   cells.forEach(function (cell) {
     cell.textContent = "";
-    cell.classList.remove("x", "o");
+    cell.classList.remove("x", "o", "win");
   });
 }
 

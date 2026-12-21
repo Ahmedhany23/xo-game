@@ -82,3 +82,8 @@ h1 {
     font-size: 2rem;
   }
 }
+
+.cell.win {
+  background: #f9ca24;
+  color: #1e1e2f;
+}
